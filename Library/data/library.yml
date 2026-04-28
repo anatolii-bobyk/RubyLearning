@@ -1,0 +1,37 @@
+---
+:authors:
+- :name: George Orwell
+  :biography: English novelist and essayist
+- :name: J. K. Rowling
+  :biography: British author, best known for Harry Potter
+:books:
+- :title: '1984'
+  :author_index: 0
+- :title: Animal Farm
+  :author_index: 0
+- :title: Harry Potter and the Philosopher's Stone
+  :author_index: 1
+:readers:
+- :name: John Doe
+  :email: john@example.com
+  :city: Kyiv
+  :street: Shevchenko
+  :house: 10
+- :name: Mary Smith
+  :email: mary@example.com
+  :city: Lviv
+  :street: Franko
+  :house: 15
+:orders:
+- :book_index: 0
+  :reader_index: 0
+  :date: '2026-04-28'
+- :book_index: 1
+  :reader_index: 0
+  :date: '2026-04-28'
+- :book_index: 0
+  :reader_index: 1
+  :date: '2026-04-28'
+- :book_index: 2
+  :reader_index: 1
+  :date: '2026-04-28'

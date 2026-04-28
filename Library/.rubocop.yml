@@ -16,4 +16,4 @@ Metrics/ClassLength:
 
 Naming/FileName:
   Exclude:
-    - 'lib/**/*.rb'
+    - 'app/**/*.rb'

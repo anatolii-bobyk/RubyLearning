@@ -5,75 +5,33 @@ module Services
     end
 
     def get_top_readers(quantity = 1)
-      readers_with_books_count = get_readers_with_books_count
-
-      get_models_top_positions(readers_with_books_count, quantity)
+      get_models_top_positions(quantity) { |order| order.reader }
     end
 
     def get_most_popular_books(quantity = 1)
-      books_with_readers_count = get_books_with_readers_count
-
-      get_models_top_positions(books_with_readers_count, quantity)
+      get_models_top_positions(quantity) { |order| order.book }
     end
 
     def get_readers_of_most_popular_books_count(quantity = 3)
       most_popular_books = get_most_popular_books(quantity)
 
-      readers = []
-
-      @library.orders.each do |order|
-        if most_popular_books.include?(order.book)
-          readers << order.reader
-        end
-      end
-
-      readers.uniq.count
+      @library.orders
+              .select { |order| most_popular_books.include?(order.book) }
+              .map { |order| order.reader }
+              .uniq
+              .count
     end
 
     private
 
-    def get_readers_with_books_count
-      grouped_readers = @library.orders.group_by do |order|
-        order.reader
-      end
+    def get_models_top_positions(quantity)
+      grouped_models = @library.orders.group_by { |order| yield(order) }
 
-      result = {}
-
-      grouped_readers.each do |reader, orders|
-        result[reader] = orders.count
-      end
-
-      result
-    end
-
-    def get_books_with_readers_count
-      grouped_books = @library.orders.group_by do |order|
-        order.book
-      end
-
-      result = {}
-
-      grouped_books.each do |book, orders|
-        result[book] = orders.count
-      end
-
-      result
-    end
-
-    def get_models_top_positions(all_models_positions_pairs, quantity)
-      sorted_models_positions = all_models_positions_pairs.sort_by do |pair|
-        count = pair[1]
-        -count
-      end
-
-      top_models_positions = sorted_models_positions.first(quantity)
-
-      result = []
-      top_models_positions.each do |pair|
-        result << pair[0]
-      end
-
-      result
+      grouped_models
+        .transform_values { |orders| orders.count }
+        .sort_by { |_model, count| -count }
+        .first(quantity)
+        .map { |model, _count| model }
     end
   end
 end

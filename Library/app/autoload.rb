@@ -1,0 +1,8 @@
+require_relative 'models/helpers/validation_helper'
+require_relative 'models/author'
+require_relative 'models/book'
+require_relative 'models/reader'
+require_relative 'models/order'
+require_relative 'models/library'
+require_relative 'storage/yml_storage'
+require_relative 'services/library_statistics'

@@ -1,91 +1,54 @@
-require_relative 'app/library'
-require_relative 'app/storage/yml_storage'
-require_relative 'app/services/library_statistics'
+require 'faker'
+require_relative 'app/autoload'
 
 library = Storage::YmlStorage.load
 
 # Authors
-orwell = Models::Author.new(
-  name: 'George Orwell',
-  biography: 'English novelist and essayist'
-)
+authors = Array.new(3) do
+  author = Models::Author.new(
+    name: Faker::Book.author,
+    biography: Faker::Lorem.paragraph
+  )
 
-rowling = Models::Author.new(
-  name: 'J. K. Rowling',
-  biography: 'British author, best known for Harry Potter'
-)
-
-library.add_author(orwell)
-library.add_author(rowling)
+  library.add_author(author)
+  author
+end
 
 # Books
-book_1984 = Models::Book.new(
-  title: '1984',
-  author: orwell
-)
+books = Array.new(5) do
+  book = Models::Book.new(
+    title: Faker::Book.title,
+    author: authors.sample
+  )
 
-book_animal_farm = Models::Book.new(
-  title: 'Animal Farm',
-  author: orwell
-)
-
-book_hp = Models::Book.new(
-  title: "Harry Potter and the Philosopher's Stone",
-  author: rowling
-)
-
-library.add_book(book_1984)
-library.add_book(book_animal_farm)
-library.add_book(book_hp)
+  library.add_book(book)
+  book
+end
 
 # Readers
-john = Models::Reader.new(
-  name: 'John Doe',
-  email: 'john@example.com',
-  city: 'Kyiv',
-  street: 'Shevchenko',
-  house: 10
-)
+readers = Array.new(4) do
+  reader = Models::Reader.new(
+    name: Faker::Name.name,
+    email: Faker::Internet.email,
+    city: Faker::Address.city,
+    street: Faker::Address.street_name,
+    house: rand(1..100)
+  )
 
-mary = Models::Reader.new(
-  name: 'Mary Smith',
-  email: 'mary@example.com',
-  city: 'Lviv',
-  street: 'Franko',
-  house: 15
-)
-
-library.add_reader(john)
-library.add_reader(mary)
+  library.add_reader(reader)
+  reader
+end
 
 # Orders
-library.add_order(
-  Models::Order.new(
-    book: book_1984,
-    reader: john
+6.times do
+  library.add_order(
+    Models::Order.new(
+      book: books.sample,
+      reader: readers.sample,
+      date: Faker::Date.backward(days: 30)
+    )
   )
-)
-
-library.add_order(
-  Models::Order.new(
-    book: book_animal_farm,
-    reader: john
-  )
-)
-
-library.add_order(
-  Models::Order.new(
-    book: book_1984,
-    reader: mary
-  )
-)
-
-library.add_order(
-  Models::Order.new(
-    book: book_hp,
-    reader: mary
-  )
-)
+end
 
 Storage::YmlStorage.save(library)
 

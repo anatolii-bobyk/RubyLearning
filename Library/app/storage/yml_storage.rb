@@ -1,10 +1,5 @@
 require 'yaml'
 require 'date'
-require_relative '../library'
-require_relative '../models/author'
-require_relative '../models/book'
-require_relative '../models/reader'
-require_relative '../models/order'
 
 module Storage
   class YmlStorage
@@ -17,7 +12,7 @@ module Storage
     end
 
     def self.load(path = DEFAULT_FILE_PATH)
-      return Library.new unless File.exist?(path)
+      return Models::Library.new unless File.exist?(path)
 
       data = YAML.load(File.read(path))
       deserialize(data)
@@ -112,7 +107,7 @@ module Storage
           )
         end
 
-        Library.new(
+        Models::Library.new(
           authors: authors,
           books: books,
           readers: readers,

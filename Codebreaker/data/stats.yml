@@ -1,0 +1,25 @@
+---
+- :name: abaaaa
+  :difficulty: Easy
+  :attempts_total: 15
+  :attempts_used: 2
+  :hints_total: 2
+  :hints_used: 0
+- :name: gerts
+  :difficulty: Easy
+  :attempts_total: 15
+  :attempts_used: 4
+  :hints_total: 2
+  :hints_used: 2
+- :name: anatolii
+  :difficulty: Hell
+  :attempts_total: 5
+  :attempts_used: 2
+  :hints_total: 1
+  :hints_used: 0
+- :name: dfdfsdfsdf
+  :difficulty: Hell
+  :attempts_total: 5
+  :attempts_used: 4
+  :hints_total: 1
+  :hints_used: 0
